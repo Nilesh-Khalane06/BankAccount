@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from "react";
-import { viewAccountById } from "../api";
+import { deleteAccountById, viewAccountById } from "../api";
+import { useNavigate } from "react-router-dom";
 
 const ViewAccountById = () => {
   const [account, setAccount] = useState([])
+  const navigate=useNavigate()
 
   const [id, setId] = useState(0)
 
@@ -10,6 +12,17 @@ const ViewAccountById = () => {
     const re = await viewAccountById(id)
     setAccount(re.data)
     console.log(re.data)
+  }
+
+  const deleteData= async()=>{
+    await deleteAccountById(id)
+    setAccount({
+    bandHolderName: "",
+    accountType: "",
+    balance: 0.0,
+    openDate: ""
+  })
+
   }
 
   return (
@@ -33,7 +46,7 @@ const ViewAccountById = () => {
             className="flex-1 px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
           />
           <button
-            onClick={fetchdata}
+            onClick={() => fetchdata(id)}
             type="submit"
             className="px-6 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600"
           >
@@ -51,28 +64,29 @@ const ViewAccountById = () => {
         <div className="space-y-3 text-sm text-gray-700 mb-6">
           <div className="flex justify-between">
             <span className="font-medium">Account Holder Name:</span>
-            <span>Gopal More</span>
+            <span>{account.bandHolderName}</span>
           </div>
 
           <div className="flex justify-between">
             <span className="font-medium">Account Type:</span>
-            <span>Savings</span>
+            <span>{account.accountType}</span>
           </div>
 
           <div className="flex justify-between">
             <span className="font-medium">Balance:</span>
-            <span>₹ 50,000</span>
+            <span>{account.balance}</span>
           </div>
 
           <div className="flex justify-between">
             <span className="font-medium">Open Date:</span>
-            <span>2024-05-10</span>
+            <span>{account.openDate}</span>
           </div>
         </div>
 
         {/* Action Buttons */}
         <div className="flex gap-4">
           <button
+          onClick={()=>navigate(`/updateaccount/${id}`)}
             type="button"
             className="px-6 py-2 bg-green-500 text-white rounded-md hover:bg-green-600"
           >
@@ -80,6 +94,7 @@ const ViewAccountById = () => {
           </button>
 
           <button
+          onClick={()=>deleteData()}
             type="button"
             className="px-6 py-2 bg-red-500 text-white rounded-md hover:bg-red-600"
           >

@@ -14,7 +14,7 @@ const App = () => {
           <Route path='/home' element={<Home />} />
           <Route path='/addaccount' element={<AddAccount />} />
           <Route path='/viewaccount' element={<ViewAccountById />} />
-          <Route path='/updateaccount' element={<UpdateAccountById />} />
+          <Route path='/updateaccount/:id' element={<UpdateAccountById />} />
 
 
         </Route>

@@ -22,7 +22,7 @@ public class BankServiceImpl implements BankService {
 
     @Override
     public Bank viewById(long id) {
-         return  bankRespository.findById(id).orElseThrow(() -> new AccountNotFoundException("account not found"));
+         return  bankRespository.findById(id).orElseThrow(() -> new AccountNotFoundException("account not found : " + id));
     }
 
     @Override

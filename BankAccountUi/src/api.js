@@ -8,8 +8,8 @@ export const createAccount = (accountData) => {
 };
 
 /* READ Account By ID */
-export const viewAccountById = (id) => {
-    return axios.get(`${BASE_URL}/view/${id}`);
+export const viewAccountById =async (id) => {
+    return await axios.get(`${BASE_URL}/view/${id}`);
 };
 
 /* UPDATE Account By ID */
@@ -18,6 +18,6 @@ export const updateAccountById = (id, accountData) => {
 };
 
 /* DELETE Account By ID */
-export const deleteAccountById = (id) => {
-    return axios.delete(`${BASE_URL}/delete/${id}`);
+export const deleteAccountById = async (id) => {
+    return  await axios.delete(`${BASE_URL}/delete/${id}`);
 };
