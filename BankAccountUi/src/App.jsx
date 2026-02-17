@@ -5,7 +5,7 @@ import AddAccount from './components/AddAccount'
 import ViewAccountById from './components/ViewAccountById'
 import Home from './components/header/Home'
 import UpdateAccountById from './components/UpdateAccountById'
-
+import ViewAllAccount from './components/ViewAllAccount'
 const App = () => {
   return (
     <>
@@ -15,6 +15,7 @@ const App = () => {
           <Route path='/addaccount' element={<AddAccount />} />
           <Route path='/viewaccount' element={<ViewAccountById />} />
           <Route path='/updateaccount/:id' element={<UpdateAccountById />} />
+          <Route path='/viewallaccount' element={<ViewAllAccount />} />
 
 
         </Route>

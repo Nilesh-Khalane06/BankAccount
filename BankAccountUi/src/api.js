@@ -21,3 +21,7 @@ export const updateAccountById = (id, accountData) => {
 export const deleteAccountById = async (id) => {
     return  await axios.delete(`${BASE_URL}/delete/${id}`);
 };
+export const viewAllAccounts = async (page, size) => {
+    return await axios.get(`${BASE_URL}/getAll?page=${page}&value=${size}`);
+};
+
