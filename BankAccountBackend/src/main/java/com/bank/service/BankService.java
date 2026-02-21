@@ -1,6 +1,9 @@
 package com.bank.service;
 
 import com.bank.entity.Bank;
+import org.springframework.data.domain.Page;
+
+import java.util.List;
 
 public interface BankService {
 
@@ -15,4 +18,7 @@ public interface BankService {
 
     //delete
     String deleteById(long id);
+
+    //viewAll Accounts
+    Page<Bank> getAllAccount(int page,int size);
 }

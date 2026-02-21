@@ -5,6 +5,8 @@ import com.bank.exception.AccountNotFoundException;
 import com.bank.repository.BankRespository;
 import com.bank.service.BankService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
@@ -41,5 +43,10 @@ public class BankServiceImpl implements BankService {
         Optional<Bank> byId = bankRespository.findById(id);
         bankRespository.deleteById(id);
         return "deleted successfully";
+    }
+
+    @Override
+    public Page<Bank> getAllAccount(int page, int size) {
+       return bankRespository.findAll(PageRequest.of(page,size));
     }
 }

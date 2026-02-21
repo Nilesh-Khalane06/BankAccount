@@ -3,6 +3,7 @@ package com.bank.controller;
 import com.bank.entity.Bank;
 import com.bank.service.BankService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -34,5 +35,11 @@ public class BankController {
     public ResponseEntity<String> deleteAccount(@PathVariable long id){
         return new ResponseEntity<>(bankService.deleteById(id),HttpStatus.OK);
 
+    }
+    @GetMapping("/getAll")
+    public ResponseEntity<Page<Bank>> getAllAccounts(@RequestParam(defaultValue = "0")int page,@RequestParam(defaultValue = "5")int value)
+    {
+        Page<Bank> allAccount = bankService.getAllAccount(page, value);
+        return new ResponseEntity<>(allAccount,HttpStatus.OK);
     }
 }
